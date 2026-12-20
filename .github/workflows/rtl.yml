@@ -1,0 +1,20 @@
+name: RTL trace localization
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Check known faults and reproducibility
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 localize.py --json > /tmp/triage-report.json
+          diff -u evidence/report.json /tmp/triage-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtl-localizer-evidence
+          path: /tmp/triage-report.json

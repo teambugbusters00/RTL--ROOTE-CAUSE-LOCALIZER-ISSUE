@@ -1,0 +1,728 @@
+{
+  "summary": {
+    "single_fault_fixtures": 3,
+    "trace_top1_correct": 3,
+    "output_only_top1_correct": 1,
+    "clean_controls": 1,
+    "clean_abstentions": 1,
+    "ambiguous_controls": 1,
+    "correct_tie_abstentions": 1
+  },
+  "reference_trace": [
+    {
+      "cycle": 0,
+      "sample": 1,
+      "valid": 1,
+      "rst_n": 1,
+      "decoded": 4,
+      "scaled": 8,
+      "prev_total": 0,
+      "total": 8
+    },
+    {
+      "cycle": 1,
+      "sample": 5,
+      "valid": 1,
+      "rst_n": 1,
+      "decoded": 8,
+      "scaled": 16,
+      "prev_total": 8,
+      "total": 24
+    },
+    {
+      "cycle": 2,
+      "sample": 2,
+      "valid": 0,
+      "rst_n": 1,
+      "decoded": 5,
+      "scaled": 10,
+      "prev_total": 24,
+      "total": 24
+    },
+    {
+      "cycle": 3,
+      "sample": 7,
+      "valid": 1,
+      "rst_n": 1,
+      "decoded": 10,
+      "scaled": 20,
+      "prev_total": 24,
+      "total": 44
+    },
+    {
+      "cycle": 4,
+      "sample": 4,
+      "valid": 1,
+      "rst_n": 1,
+      "decoded": 7,
+      "scaled": 14,
+      "prev_total": 44,
+      "total": 58
+    },
+    {
+      "cycle": 5,
+      "sample": 0,
+      "valid": 1,
+      "rst_n": 1,
+      "decoded": 3,
+      "scaled": 6,
+      "prev_total": 58,
+      "total": 64
+    },
+    {
+      "cycle": 6,
+      "sample": 3,
+      "valid": 0,
+      "rst_n": 1,
+      "decoded": 6,
+      "scaled": 12,
+      "prev_total": 64,
+      "total": 64
+    },
+    {
+      "cycle": 7,
+      "sample": 8,
+      "valid": 1,
+      "rst_n": 1,
+      "decoded": 11,
+      "scaled": 22,
+      "prev_total": 64,
+      "total": 86
+    }
+  ],
+  "cases": [
+    {
+      "case": "decode_offset",
+      "injected_modules": [
+        "offset_decode"
+      ],
+      "verdict": "localized",
+      "winner": "offset_decode",
+      "leaders": [
+        "offset_decode"
+      ],
+      "ranked_modules": [
+        {
+          "module": "offset_decode",
+          "direct_hits": 1,
+          "propagated_hits": 0,
+          "first_direct": {
+            "cycle": 1,
+            "matched_inputs": {
+              "sample": 5
+            },
+            "output": "decoded",
+            "reference": 8,
+            "candidate": 9
+          }
+        },
+        {
+          "module": "running_accumulator",
+          "direct_hits": 0,
+          "propagated_hits": 7,
+          "first_direct": null
+        },
+        {
+          "module": "times_two",
+          "direct_hits": 0,
+          "propagated_hits": 1,
+          "first_direct": null
+        }
+      ],
+      "first_output_mismatch": {
+        "cycle": 1,
+        "reference": 24,
+        "candidate": 26
+      },
+      "output_only_guess": "running_accumulator",
+      "candidate_trace": [
+        {
+          "cycle": 0,
+          "sample": 1,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 4,
+          "scaled": 8,
+          "prev_total": 0,
+          "total": 8
+        },
+        {
+          "cycle": 1,
+          "sample": 5,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 9,
+          "scaled": 18,
+          "prev_total": 8,
+          "total": 26
+        },
+        {
+          "cycle": 2,
+          "sample": 2,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 5,
+          "scaled": 10,
+          "prev_total": 26,
+          "total": 26
+        },
+        {
+          "cycle": 3,
+          "sample": 7,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 10,
+          "scaled": 20,
+          "prev_total": 26,
+          "total": 46
+        },
+        {
+          "cycle": 4,
+          "sample": 4,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 7,
+          "scaled": 14,
+          "prev_total": 46,
+          "total": 60
+        },
+        {
+          "cycle": 5,
+          "sample": 0,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 3,
+          "scaled": 6,
+          "prev_total": 60,
+          "total": 66
+        },
+        {
+          "cycle": 6,
+          "sample": 3,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 6,
+          "scaled": 12,
+          "prev_total": 66,
+          "total": 66
+        },
+        {
+          "cycle": 7,
+          "sample": 8,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 11,
+          "scaled": 22,
+          "prev_total": 66,
+          "total": 88
+        }
+      ]
+    },
+    {
+      "case": "scale_bias",
+      "injected_modules": [
+        "times_two"
+      ],
+      "verdict": "localized",
+      "winner": "times_two",
+      "leaders": [
+        "times_two"
+      ],
+      "ranked_modules": [
+        {
+          "module": "times_two",
+          "direct_hits": 1,
+          "propagated_hits": 0,
+          "first_direct": {
+            "cycle": 3,
+            "matched_inputs": {
+              "decoded": 10
+            },
+            "output": "scaled",
+            "reference": 20,
+            "candidate": 21
+          }
+        },
+        {
+          "module": "offset_decode",
+          "direct_hits": 0,
+          "propagated_hits": 0,
+          "first_direct": null
+        },
+        {
+          "module": "running_accumulator",
+          "direct_hits": 0,
+          "propagated_hits": 5,
+          "first_direct": null
+        }
+      ],
+      "first_output_mismatch": {
+        "cycle": 3,
+        "reference": 44,
+        "candidate": 45
+      },
+      "output_only_guess": "running_accumulator",
+      "candidate_trace": [
+        {
+          "cycle": 0,
+          "sample": 1,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 4,
+          "scaled": 8,
+          "prev_total": 0,
+          "total": 8
+        },
+        {
+          "cycle": 1,
+          "sample": 5,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 8,
+          "scaled": 16,
+          "prev_total": 8,
+          "total": 24
+        },
+        {
+          "cycle": 2,
+          "sample": 2,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 5,
+          "scaled": 10,
+          "prev_total": 24,
+          "total": 24
+        },
+        {
+          "cycle": 3,
+          "sample": 7,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 10,
+          "scaled": 21,
+          "prev_total": 24,
+          "total": 45
+        },
+        {
+          "cycle": 4,
+          "sample": 4,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 7,
+          "scaled": 14,
+          "prev_total": 45,
+          "total": 59
+        },
+        {
+          "cycle": 5,
+          "sample": 0,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 3,
+          "scaled": 6,
+          "prev_total": 59,
+          "total": 65
+        },
+        {
+          "cycle": 6,
+          "sample": 3,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 6,
+          "scaled": 12,
+          "prev_total": 65,
+          "total": 65
+        },
+        {
+          "cycle": 7,
+          "sample": 8,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 11,
+          "scaled": 22,
+          "prev_total": 65,
+          "total": 87
+        }
+      ]
+    },
+    {
+      "case": "accum_bias",
+      "injected_modules": [
+        "running_accumulator"
+      ],
+      "verdict": "localized",
+      "winner": "running_accumulator",
+      "leaders": [
+        "running_accumulator"
+      ],
+      "ranked_modules": [
+        {
+          "module": "running_accumulator",
+          "direct_hits": 1,
+          "propagated_hits": 3,
+          "first_direct": {
+            "cycle": 4,
+            "matched_inputs": {
+              "valid": 1,
+              "rst_n": 1,
+              "scaled": 14,
+              "prev_total": 44
+            },
+            "output": "total",
+            "reference": 58,
+            "candidate": 59
+          }
+        },
+        {
+          "module": "offset_decode",
+          "direct_hits": 0,
+          "propagated_hits": 0,
+          "first_direct": null
+        },
+        {
+          "module": "times_two",
+          "direct_hits": 0,
+          "propagated_hits": 0,
+          "first_direct": null
+        }
+      ],
+      "first_output_mismatch": {
+        "cycle": 4,
+        "reference": 58,
+        "candidate": 59
+      },
+      "output_only_guess": "running_accumulator",
+      "candidate_trace": [
+        {
+          "cycle": 0,
+          "sample": 1,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 4,
+          "scaled": 8,
+          "prev_total": 0,
+          "total": 8
+        },
+        {
+          "cycle": 1,
+          "sample": 5,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 8,
+          "scaled": 16,
+          "prev_total": 8,
+          "total": 24
+        },
+        {
+          "cycle": 2,
+          "sample": 2,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 5,
+          "scaled": 10,
+          "prev_total": 24,
+          "total": 24
+        },
+        {
+          "cycle": 3,
+          "sample": 7,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 10,
+          "scaled": 20,
+          "prev_total": 24,
+          "total": 44
+        },
+        {
+          "cycle": 4,
+          "sample": 4,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 7,
+          "scaled": 14,
+          "prev_total": 44,
+          "total": 59
+        },
+        {
+          "cycle": 5,
+          "sample": 0,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 3,
+          "scaled": 6,
+          "prev_total": 59,
+          "total": 65
+        },
+        {
+          "cycle": 6,
+          "sample": 3,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 6,
+          "scaled": 12,
+          "prev_total": 65,
+          "total": 65
+        },
+        {
+          "cycle": 7,
+          "sample": 8,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 11,
+          "scaled": 22,
+          "prev_total": 65,
+          "total": 87
+        }
+      ]
+    },
+    {
+      "case": "clean",
+      "injected_modules": [],
+      "verdict": "clean",
+      "winner": null,
+      "leaders": [],
+      "ranked_modules": [
+        {
+          "module": "offset_decode",
+          "direct_hits": 0,
+          "propagated_hits": 0,
+          "first_direct": null
+        },
+        {
+          "module": "running_accumulator",
+          "direct_hits": 0,
+          "propagated_hits": 0,
+          "first_direct": null
+        },
+        {
+          "module": "times_two",
+          "direct_hits": 0,
+          "propagated_hits": 0,
+          "first_direct": null
+        }
+      ],
+      "first_output_mismatch": null,
+      "output_only_guess": null,
+      "candidate_trace": [
+        {
+          "cycle": 0,
+          "sample": 1,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 4,
+          "scaled": 8,
+          "prev_total": 0,
+          "total": 8
+        },
+        {
+          "cycle": 1,
+          "sample": 5,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 8,
+          "scaled": 16,
+          "prev_total": 8,
+          "total": 24
+        },
+        {
+          "cycle": 2,
+          "sample": 2,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 5,
+          "scaled": 10,
+          "prev_total": 24,
+          "total": 24
+        },
+        {
+          "cycle": 3,
+          "sample": 7,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 10,
+          "scaled": 20,
+          "prev_total": 24,
+          "total": 44
+        },
+        {
+          "cycle": 4,
+          "sample": 4,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 7,
+          "scaled": 14,
+          "prev_total": 44,
+          "total": 58
+        },
+        {
+          "cycle": 5,
+          "sample": 0,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 3,
+          "scaled": 6,
+          "prev_total": 58,
+          "total": 64
+        },
+        {
+          "cycle": 6,
+          "sample": 3,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 6,
+          "scaled": 12,
+          "prev_total": 64,
+          "total": 64
+        },
+        {
+          "cycle": 7,
+          "sample": 8,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 11,
+          "scaled": 22,
+          "prev_total": 64,
+          "total": 86
+        }
+      ]
+    },
+    {
+      "case": "independent_tie",
+      "injected_modules": [
+        "offset_decode",
+        "times_two"
+      ],
+      "verdict": "ambiguous",
+      "winner": null,
+      "leaders": [
+        "offset_decode",
+        "times_two"
+      ],
+      "ranked_modules": [
+        {
+          "module": "offset_decode",
+          "direct_hits": 1,
+          "propagated_hits": 0,
+          "first_direct": {
+            "cycle": 1,
+            "matched_inputs": {
+              "sample": 5
+            },
+            "output": "decoded",
+            "reference": 8,
+            "candidate": 9
+          }
+        },
+        {
+          "module": "times_two",
+          "direct_hits": 1,
+          "propagated_hits": 1,
+          "first_direct": {
+            "cycle": 3,
+            "matched_inputs": {
+              "decoded": 10
+            },
+            "output": "scaled",
+            "reference": 20,
+            "candidate": 21
+          }
+        },
+        {
+          "module": "running_accumulator",
+          "direct_hits": 0,
+          "propagated_hits": 7,
+          "first_direct": null
+        }
+      ],
+      "first_output_mismatch": {
+        "cycle": 1,
+        "reference": 24,
+        "candidate": 26
+      },
+      "output_only_guess": "running_accumulator",
+      "candidate_trace": [
+        {
+          "cycle": 0,
+          "sample": 1,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 4,
+          "scaled": 8,
+          "prev_total": 0,
+          "total": 8
+        },
+        {
+          "cycle": 1,
+          "sample": 5,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 9,
+          "scaled": 18,
+          "prev_total": 8,
+          "total": 26
+        },
+        {
+          "cycle": 2,
+          "sample": 2,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 5,
+          "scaled": 10,
+          "prev_total": 26,
+          "total": 26
+        },
+        {
+          "cycle": 3,
+          "sample": 7,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 10,
+          "scaled": 21,
+          "prev_total": 26,
+          "total": 47
+        },
+        {
+          "cycle": 4,
+          "sample": 4,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 7,
+          "scaled": 14,
+          "prev_total": 47,
+          "total": 61
+        },
+        {
+          "cycle": 5,
+          "sample": 0,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 3,
+          "scaled": 6,
+          "prev_total": 61,
+          "total": 67
+        },
+        {
+          "cycle": 6,
+          "sample": 3,
+          "valid": 0,
+          "rst_n": 1,
+          "decoded": 6,
+          "scaled": 12,
+          "prev_total": 67,
+          "total": 67
+        },
+        {
+          "cycle": 7,
+          "sample": 8,
+          "valid": 1,
+          "rst_n": 1,
+          "decoded": 11,
+          "scaled": 22,
+          "prev_total": 67,
+          "total": 89
+        }
+      ]
+    }
+  ],
+  "expected_outcomes_observed": true
+}
