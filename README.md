@@ -42,4 +42,6 @@ The labels are used for scoring after localization, not during ranking. The code
 
 ## Context
 
-[Silimate](https://www.silimate.com/) publicly describes agents for chip design and functional debug. This project explores a related question with original educational RTL: can trace evidence distinguish the source of a mismatch from its downstream symptom? It is not an integration with, benchmark of, or bug report about Silimate's tools.
+Silimate's [SMDB release note](https://www.silimate.com/blog/2025-year-end-review) describes its root-cause debugger. In a [founder interview](https://semiwiki.com/eda/371696-ceo-interview-with-ann-wu-and-akash-levy-of-silimate/), Ann Wu and Akash Levy describe debug cases where the cause is far from the observed failure. This project explores a related question with original educational RTL: can trace evidence distinguish the source of a mismatch from its downstream symptom? It is not an integration with, benchmark of, or bug report about Silimate's tools.
+
+For the next step after localization, see the companion [reset regression case](https://github.com/teambugbusters00/RTL-PATCH-FIX-REGRESSION---GATE/tree/silimate-reset-regression/rtl-patch-two-track).
